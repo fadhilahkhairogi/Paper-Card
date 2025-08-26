@@ -1,0 +1,49 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  color: white;
+  text-align: center;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* background */
+.background {
+  background: url("{{ url_for('static', filename='bg.jpg') }}") no-repeat center center/cover;  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  filter: blur(10px);
+  z-index: -1;
+}
+
+/* card */
+.card {
+  background: rgba(0, 102, 204, 0.8);
+  padding: 30px;
+  border-radius: 15px;
+  max-width: 600px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+}
+
+/* Pagination */
+.pagination {
+  margin-top: 20px;
+}
+.pagination a {
+  color: white;
+  padding: 8px 16px;
+  background: #005bb5;
+  border-radius: 5px;
+  text-decoration: none;
+  margin: 0 5px;
+}
+.pagination a:hover {
+  background: #004080;
+}
+.page-number {
+  margin: 0 15px;
+  font-weight: bold;
+}

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Papers</title>
+  <style>
+    /* background */
+    body, html {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      font-family: Arial;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      background: url("{{ url_for('static', filename='bg.jpg') }}") no-repeat center center/cover;
+    }
+
+    body::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: inherit;
+      filter: blur(10px);
+      z-index: -1;
+    }
+
+    /* card */
+    .card {
+      background: rgba(255, 255, 255, 0.8);
+      padding: 30px;
+      border-radius: 15px;
+      max-width: 400px;
+      text-align: center;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+      z-index: 1;
+    }
+
+    button {
+      margin: 10px;
+      padding: 8px 16px;
+      border: none;
+      border-radius: 5px;
+      background-color: #005bb5;
+      color: white;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #004080;
+    }
+
+    .page-number {
+      margin-top: 10px;
+      font-weight: bold;
+      color: #004080;
+    }
+
+    a {
+      color: lightblue;
+      text-decoration: none;
+    }
+        #link {
+        color: green;
+        font-weight: bold; 
+        text-decoration: none;
+    }
+        #link:hover {
+        text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="card" id="paper-card">
+    <h3 id="title"></h3>
+    <p id="year"></p>
+    <a id="link" target="_blank">Download</a><br>
+
+    <button onclick="prev()">⬅ Prev</button>
+    <button onclick="next()">Next ➡</button>
+
+    <div class="page-number" id="page-number"></div>
+  </div>
+
+<script>
+const papers = {{ papers|tojson }};
+let idx = 0;
+
+function render() {
+  const p = papers[idx];
+  document.getElementById("title").innerText = p.Title;
+  document.getElementById("year").innerText = "Year: " + p.Year;
+  document.getElementById("link").href = p.DownloadLink;
+  document.getElementById("page-number").innerText = `Page ${idx + 1} / ${papers.length}`;
+}
+
+function prev() {
+  if (idx > 0) idx--;
+  render();
+}
+
+function next() {
+  if (idx < papers.length - 1) idx++;
+  render();
+}
+
+//  navigation
+document.addEventListener('keydown', function(event) {
+  if(event.key === "ArrowLeft") prev();      
+  else if(event.key === "ArrowRight") next(); 
+  else if(event.key === "Enter") {        
+    const link = document.getElementById("link").href;
+    window.open(link, "_blank");
+  }
+});
+
+render();
+</script>
+
+</body>
+</html>
